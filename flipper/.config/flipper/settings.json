@@ -1,0 +1,18 @@
+{
+  "androidHome": "/opt/android_sdk",
+  "enableAndroid": false,
+  "enableIOS": true,
+  "enablePhysicalIOS": true,
+  "enablePrefetching": 2,
+  "idbPath": "/usr/local/bin/idb",
+  "darkMode": "light",
+  "showWelcomeAtStartup": true,
+  "suppressPluginErrors": false,
+  "persistDeviceData": false,
+  "enablePluginMarketplace": false,
+  "marketplaceURL": "",
+  "enablePluginMarketplaceAutoUpdate": true,
+  "server": {
+    "enabled": false
+  }
+}
