@@ -1,0 +1,80 @@
+# herdr configuration
+# Derived from ~/.tmux.conf — translates your tmux keybindings to herdr format.
+#
+# Notable differences from tmux:
+#   - h/j/k/l on the prefix are FOCUS pane movement (not resize like in tmux).
+#     Use prefix+r then h/j/k/l for interactive resize mode instead.
+#   - Config reload is prefix+Shift+R (herdr default) rather than prefix+r,
+#     since prefix+r is used for resize_mode.
+#   - vi mode-keys isn't needed — herdr uses vi-style navigation natively.
+
+[keys]
+# Prefix rebinding: Ctrl+B → Ctrl+A (matching .tmux.conf)
+prefix = "ctrl+a"
+
+# --- Split panes (matching tmux rebindings) ---
+# tmux: bind - split-window -h  →  horizontal split on prefix+|
+split_horizontal = "prefix+minus"
+# tmux: bind | split-window -v  →  vertical split on prefix+-
+split_vertical = "prefix+|"
+
+# --- Focus pane movement ---
+# In tmux, prefix+h/j/k/l resizes panes.
+# In herdr, prefix+h/j/k/l FOCUSES panes (h=left, j=down, k=up, l=right).
+# This is a deliberate design difference — herdr keeps h/j/k/l for navigation
+# and provides a separate resize mode.
+focus_pane_left  = "prefix+h"
+focus_pane_down  = "prefix+j"
+focus_pane_up    = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# --- Resize mode ---
+# prefix+r enters resize mode, then h/j/k/l resize panes (10px steps).
+# This is the closest equivalent to your tmux resize bindings:
+#   tmux: bind h/l/j/k resize-pane -L/-R/-D/-U 10
+# Press Escape or Enter to exit resize mode.
+resize_mode = "prefix+r"
+
+# --- Config reload ---
+# tmux: bind r source-file ~/.tmux.conf
+# herdr uses prefix+Shift+R to reload config (to free up prefix+r for resize).
+reload_config = "prefix+shift+r"
+
+# --- Tab management (herdr defaults) ---
+new_tab      = "prefix+c"
+rename_tab   = "prefix+shift+t"
+previous_tab = "prefix+p"
+next_tab     = "prefix+n"
+switch_tab   = "prefix+1..9"
+close_tab    = "prefix+shift+x"
+
+# --- Pane management (herdr defaults) ---
+close_pane      = "prefix+x"
+zoom            = "prefix+z"     # toggle pane fullscreen
+cycle_pane_next = "prefix+tab"
+
+# --- Workspace management (herdr defaults) ---
+workspace_picker   = "prefix+w"
+new_workspace      = "prefix+shift+c"
+rename_workspace   = "prefix+shift+w"
+close_workspace    = "prefix+shift+d"
+next_workspace     = "prefix+shift+n"
+previous_workspace = "prefix+shift+p"
+detach             = "prefix+q"
+help               = "prefix+?"
+settings           = "prefix+s"
+open_notification_target = "prefix+o"
+
+[terminal]
+# Use your login shell for new panes (inherits your tmux shell setup)
+shell_mode = "login"
+
+[ui]
+# Sidebar defaults — adjust to taste
+# sidebar_width = 26
+# pane_borders = true
+# confirm_close = true
+
+[theme]
+# Match the common tmux aesthetic
+name = "rose-pine"
